@@ -1,0 +1,54 @@
+name = "shadcn-ui"
+version = "0.2.0"
+kind = "layer"
+description = "shadcn/ui foundation for Tailwind CSS v4 + React 19: cn() utility, CVA variants, Radix Slot, and accessible Button primitive"
+categories = ["layer", "frontend", "ui", "react", "tailwind", "shadcn"]
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = "package.json"
+merge = "json_merge"
+
+[[files]]
+glob = "components.json"
+merge = "skip_if_exists"
+
+[[files]]
+glob = "src/lib/utils.ts"
+merge = "skip_if_exists"
+
+[[files]]
+glob = "src/components/ui/button.tsx"
+merge = "skip_if_exists"
+
+[[install]]
+name = "Install shadcn/ui runtime primitives"
+when_file = "package.json"
+candidates = [
+    { bin = "bun", cmd = "bun install" },
+    { bin = "pnpm", cmd = "pnpm install" },
+    { bin = "npm", cmd = "npm install" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "packages/shadcn-ui.md"
+title = "shadcn/ui & Accessible Component Primitives"
+summary = "Tailwind v4 cn() class merging, class-variance-authority variants, and Radix UI primitives"
+tags = ["frontend", "ui", "shadcn", "tailwind", "a11y"]
+
+[context]
+paths = { ui_config = "components.json", cn_util = "src/lib/utils.ts", ui_components = "src/components/ui/" }
+commands = { ui_add = "bunx shadcn@latest add" }
+packages = { "class-variance-authority" = "Type-safe component variant definitions", clsx = "Conditional className builder", "tailwind-merge" = "Conflict-free Tailwind CSS class merging", "@radix-ui/react-slot" = "Polymorphic asChild composition primitive" }
+notes = [
+    "Always compose Tailwind classes through cn() from src/lib/utils.ts instead of manual string concatenation",
+    "Prefer React 19 ref-as-prop components in src/components/ui/ instead of deprecated React.forwardRef",
+    "Add additional primitives with `bunx shadcn@latest add <component>` — they are owned source files, not black-box dependencies",
+]

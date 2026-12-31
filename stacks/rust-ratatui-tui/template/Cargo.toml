@@ -6,7 +6,7 @@ description = "{{ project_name }} terminal application"
 
 [dependencies]
 color-eyre = "0.6"
-crossterm = "0.28"
+crossterm = "0.29"
 ratatui = "0.30"
 
 [lints.clippy]

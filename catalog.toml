@@ -34,7 +34,7 @@ source = "./stacks/pern-monorepo"
 [[stacks]]
 name = "fastapi"
 kind = "project"
-description = "FastAPI + uv + Granian (Rust ASGI) + Ruff + ty + Pydantic v2 + orjson + Async SQLAlchemy 2 + Alembic + structlog"
+description = "FastAPI + uv + Granian (Rust ASGI) + Ruff + ty + Pydantic v2 (Rust pydantic-core) + Async SQLAlchemy 2 + Alembic + structlog"
 categories = ["backend", "python", "fastapi", "api", "rust-tooling"]
 source = "./stacks/fastapi"
 
@@ -144,3 +144,31 @@ kind = "layer"
 description = "Add multi-stage production Dockerfile, .dockerignore, and docker-compose.yml for bun/node/python/rust"
 categories = ["layer", "ops", "docker", "containers"]
 source = "./layers/docker"
+
+[[stacks]]
+name = "shadcn-ui"
+kind = "layer"
+description = "Add shadcn/ui foundation for Tailwind CSS v4 + React 19 (cn() utility, CVA, Radix Slot, accessible Button)"
+categories = ["layer", "frontend", "ui", "react", "tailwind", "shadcn"]
+source = "./layers/shadcn-ui"
+
+[[stacks]]
+name = "s3-storage"
+kind = "layer"
+description = "Add vendor-neutral S3-compatible object storage (AWS S3, Cloudflare R2, MinIO, RustFS) with presigned URLs"
+categories = ["layer", "storage", "s3", "r2", "backend", "typescript"]
+source = "./layers/s3-storage"
+
+[[stacks]]
+name = "mailer"
+kind = "layer"
+description = "Add transactional SMTP mailer (Nodemailer) with env-validated lazy transport and typed sendEmail()"
+categories = ["layer", "email", "smtp", "backend", "typescript"]
+source = "./layers/mailer"
+
+[[stacks]]
+name = "github-actions"
+kind = "layer"
+description = "Add least-privilege GitHub Actions CI workflow parameterized for TypeScript, Python, Rust, or Blood"
+categories = ["layer", "ci", "github-actions", "ops"]
+source = "./layers/github-actions"

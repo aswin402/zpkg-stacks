@@ -1,0 +1,48 @@
+name = "mailer"
+version = "0.2.0"
+kind = "layer"
+description = "Transactional SMTP mailer layer (Nodemailer) with lazy env-validated transport and typed sendEmail()"
+categories = ["layer", "email", "smtp", "backend", "typescript"]
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = "package.json"
+merge = "json_merge"
+
+[[files]]
+glob = ".env.example"
+merge = "append"
+
+[[files]]
+glob = "src/lib/mailer.ts"
+merge = "skip_if_exists"
+
+[[install]]
+name = "Install Nodemailer"
+when_file = "package.json"
+candidates = [
+    { bin = "bun", cmd = "bun install" },
+    { bin = "pnpm", cmd = "pnpm install" },
+    { bin = "npm", cmd = "npm install" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "packages/mailer.md"
+title = "Transactional Email (Nodemailer)"
+summary = "Lazy SMTP transport configured from environment variables, typed sendEmail(), and local Mailpit testing"
+tags = ["email", "smtp", "mailer", "backend"]
+
+[context]
+paths = { mailer = "src/lib/mailer.ts" }
+packages = { nodemailer = "Zero-dependency SMTP transactional email client", "@types/nodemailer" = "TypeScript definitions for Nodemailer" }
+notes = [
+    "Configure SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, and MAIL_FROM via environment variables",
+    "Never hardcode SMTP credentials; use Mailpit or Mailhog on localhost for local development",
+]

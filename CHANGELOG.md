@@ -2,6 +2,28 @@
 
 All notable changes to **zpkg-stacks** are documented in this file.
 
+## [0.2.0] - 2026-12-31
+
+### Added
+- **4 New Composable Layers (`kind = "layer"`):**
+  - `shadcn-ui` — Tailwind CSS v4 + React 19 foundation (`components.json`, `cn()` utility via `clsx` + `tailwind-merge`, `class-variance-authority`, `@radix-ui/react-slot`, and accessible `Button` primitive)
+  - `s3-storage` — Vendor-neutral S3-compatible object storage (`@aws-sdk/client-s3` + presigner) supporting AWS S3, Cloudflare R2, MinIO, and RustFS with fail-fast env validation
+  - `mailer` — Transactional SMTP client (`nodemailer` + `@types/nodemailer`) with env-validated lazy transporter and typed `sendEmail()`
+  - `github-actions` — Least-privilege `.github/workflows/ci.yml` parameterized for `ts`, `python`, `rust`, or `blood` profiles using Node-24-ready actions
+- **Full Real-World Toolchain Verification:** Every project stack and layer was scaffolded, dependency-installed, linted, typechecked, built, and unit-tested against live Bun, `uv`, Cargo, Blood, and Flutter toolchains.
+
+### Fixed
+- **`biome` layer (`biome.json`):** Updated schema to `2.6.12`, migrated deprecated `rules.recommended` to `rules.preset = "recommended"`, enabled `css.parser.tailwindDirectives = true` for Tailwind v4 `@theme` directives, and excluded build output directories (`dist`, `.next`, `build`, `coverage`, `target`) so `biome lint .` works cleanly even before `git init`.
+- **`react-vite`:** Added `src/vite-env.d.ts` so `import.meta.env` passes strict `tsc --noEmit`; switched `build` script to `tsc --noEmit && vite build`.
+- **`nextjs-fullstack`:** Updated `tsconfig.json` (`jsx: "react-jsx"` and `.next/dev/types/**/*.ts`) for Next.js 16 Turbopack compatibility.
+- **`hono-api`:** Upgraded `@hono/node-server` to `^2.2.0` to match `hono@^5.0.7` with zero peer-dependency warnings.
+- **`pern-monorepo`:** Added `tsconfig.base.json`, per-workspace `tsconfig.json` files (`packages/shared`, `apps/api`, `apps/web`), root `typescript` devDependency, and `apps/web/src/vite-env.d.ts` so root `typecheck` passes cleanly across all workspaces.
+- **`tauri-react`:** Added `tsconfig.json` and `src/vite-env.d.ts` so `tsc --noEmit && vite build` succeeds out of the box.
+- **`fastapi`:** Fixed Ruff import order and line length (`app/core/logger.py`, `app/db/session.py`), removed deprecated `ORJSONResponse` in favor of FastAPI/Pydantic v2's native Rust `pydantic-core` JSON serialization (`ty check` passes with 0 diagnostics), and configured `pythonpath = ["."]` + `asyncio_default_fixture_loop_scope = "function"` so `uv run pytest` passes with 0 warnings.
+- **`rust-axum-api`:** Replaced deprecated `TimeoutLayer::new` with `TimeoutLayer::with_status_code(StatusCode::REQUEST_TIMEOUT, ...)` so `cargo clippy --all-targets -- -D warnings` passes cleanly.
+- **`rust-ratatui-tui`:** Updated `crossterm` to `0.29` to match `ratatui 0.30` and eliminate duplicate crate compilation.
+- **CI Workflow:** Upgraded `actions/checkout` to `v7` with minimal `contents: read` permissions.
+
 ## [0.1.0] - 2026-12-31
 
 ### Added

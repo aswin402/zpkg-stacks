@@ -1,0 +1,43 @@
+name = "github-actions"
+version = "0.2.0"
+kind = "layer"
+description = "Parameterized GitHub Actions CI workflow supporting TypeScript (Bun), Python (uv/Ruff/ty), Rust, and Blood profiles"
+categories = ["layer", "ci", "github-actions", "ops"]
+
+[[vars]]
+name = "profile"
+type = "choice"
+prompt = "CI language/toolchain profile"
+options = ["ts", "python", "rust", "blood"]
+default = "ts"
+
+[[vars]]
+name = "branch"
+type = "string"
+prompt = "Default branch to run CI on"
+default = "main"
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = ".github/workflows/ci.yml"
+merge = "skip_if_exists"
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "ops/ci.md"
+title = "GitHub Actions CI Workflow"
+summary = "Minimal least-privilege CI workflow for lint, typecheck, and test gates across TS, Python, Rust, and Blood"
+tags = ["ci", "github-actions", "ops", "security"]
+
+[context]
+paths = { ci_workflow = ".github/workflows/ci.yml" }
+notes = [
+    "Keep GitHub Actions permissions minimal (contents: read) and use Node-24-ready action majors",
+    "Pin toolchain versions or cache keys to lockfiles for reproducible CI runs",
+]

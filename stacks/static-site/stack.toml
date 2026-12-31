@@ -1,0 +1,71 @@
+name = "static-site"
+version = "0.1.0"
+kind = "project"
+description = "Lightweight HTML5 + modern CSS + ES modules + Vite 8 (Rolldown) + Biome"
+categories = ["website", "frontend", "html", "rust-tooling"]
+
+[[vars]]
+name = "project_name"
+type = "string"
+prompt = "Site name"
+default = "my-site"
+required = true
+validate = "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+
+[[layers]]
+source = "../../layers/git-hygiene"
+alias = "git-hygiene"
+
+[[layers]]
+source = "../../layers/biome"
+alias = "biome"
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = "package.json"
+merge = "json_merge"
+
+[[files]]
+glob = ".gitignore"
+merge = "append"
+
+[[install]]
+name = "Install Vite and Biome"
+when_file = "package.json"
+candidates = [
+    { bin = "bun", cmd = "bun install" },
+    { bin = "pnpm", cmd = "pnpm install" },
+    { bin = "npm", cmd = "npm install" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "architecture.md"
+title = "Static Site Architecture"
+summary = "Zero-framework semantic HTML5, CSS custom properties, and ES modules bundled by Vite 8 Rolldown"
+tags = ["architecture", "website", "html"]
+
+[[docs.topics]]
+path = "conventions.md"
+title = "Web Conventions"
+summary = "Semantic landmarks, fluid CSS layout, minimal JS, and Biome linting"
+tags = ["conventions", "a11y", "css"]
+
+[[docs.topics]]
+path = "packages.md"
+title = "Approved Tooling"
+summary = "Vite 8 (Rolldown) and Biome — both written in Rust"
+tags = ["packages", "rust-tooling"]
+
+[context]
+summary = "{{ project_name }} — Lightweight static website with Vite 8 (Rolldown) and Biome"
+paths = { entry = "index.html", styles = "src/styles.css", script = "src/main.js" }
+commands = { dev = "vite", build = "vite build", preview = "vite preview", check = "biome check --write ." }
+packages = { vite = "Vite 8 Rolldown Rust bundler", "@biomejs/biome" = "Rust linter and formatter" }
+notes = ["Prefer native HTML/CSS features (popover, dialog, container queries) before adding JS libraries"]

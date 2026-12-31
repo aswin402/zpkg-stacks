@@ -1,0 +1,45 @@
+name = "drizzle-postgres"
+version = "0.1.0"
+kind = "layer"
+description = "Drizzle ORM + postgres.js typed PostgreSQL database layer with migrations and zdocs"
+categories = ["layer", "database", "postgres", "drizzle", "typescript"]
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = "package.json"
+merge = "json_merge"
+
+[[files]]
+glob = ".env.example"
+merge = "append"
+
+[[install]]
+name = "Install Drizzle ORM and postgres driver"
+when_file = "package.json"
+candidates = [
+    { bin = "bun", cmd = "bun install" },
+    { bin = "pnpm", cmd = "pnpm install" },
+    { bin = "npm", cmd = "npm install" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "packages/drizzle.md"
+title = "Drizzle ORM & PostgreSQL"
+summary = "Typed SQL schema, connection pooling, migrations, and query hygiene"
+tags = ["database", "postgres", "drizzle", "sql"]
+
+[context]
+paths = { db_client = "src/db/client.ts", db_schema = "src/db/schema.ts", drizzle_config = "drizzle.config.ts" }
+commands = { db_generate = "drizzle-kit generate", db_migrate = "drizzle-kit migrate", db_studio = "drizzle-kit studio" }
+packages = { "drizzle-orm" = "Zero-overhead TypeScript SQL ORM", postgres = "Fast pure-JS PostgreSQL driver", "drizzle-kit" = "SQL migration generator and schema studio" }
+notes = [
+    "Always parameterize queries via Drizzle query builders or sql`` tagged templates — never concatenate strings",
+    "Read DATABASE_URL exclusively from process.env and fail fast when unset",
+]

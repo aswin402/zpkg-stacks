@@ -1,0 +1,40 @@
+name = "gsap-motion"
+version = "0.1.0"
+kind = "layer"
+description = "GSAP + Motion + Lenis smooth scroll kinetic animation layer for React apps"
+categories = ["layer", "frontend", "react", "motion", "gsap"]
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = "package.json"
+merge = "json_merge"
+
+[[install]]
+name = "Install GSAP, Motion, and Lenis"
+when_file = "package.json"
+candidates = [
+    { bin = "bun", cmd = "bun install" },
+    { bin = "pnpm", cmd = "pnpm install" },
+    { bin = "npm", cmd = "npm install" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "packages/motion.md"
+title = "Kinetic Motion (GSAP, Motion, Lenis)"
+summary = "Reduced-motion-safe scroll choreography, timeline helpers, and spring presets"
+tags = ["frontend", "motion", "gsap", "lenis", "a11y"]
+
+[context]
+paths = { motion_lib = "src/lib/motion.ts", smooth_scroll = "src/providers/SmoothScrollProvider.tsx" }
+packages = { gsap = "Timeline and ScrollTrigger animations", motion = "Declarative React spring and layout transitions", lenis = "Smooth inertia scrolling synced with GSAP ticker" }
+notes = [
+    "Always respect prefers-reduced-motion before starting GSAP or Lenis loops",
+    "Clean up GSAP contexts inside useEffect return callbacks via gsap.context()",
+]

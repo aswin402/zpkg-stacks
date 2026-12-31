@@ -1,0 +1,42 @@
+name = "biome"
+version = "0.1.0"
+kind = "layer"
+description = "Biome (Rust all-in-one linter and formatter) overlay for JS/TS projects"
+categories = ["layer", "tooling", "rust-tooling", "typescript"]
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = "package.json"
+merge = "json_merge"
+
+[[files]]
+glob = "biome.json"
+merge = "replace"
+
+[[install]]
+name = "Install Biome"
+when_file = "package.json"
+candidates = [
+    { bin = "bun", cmd = "bun install" },
+    { bin = "pnpm", cmd = "pnpm install" },
+    { bin = "npm", cmd = "npm install" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "tooling/biome.md"
+title = "Biome (Rust Linter & Formatter)"
+summary = "Single-binary Rust linting, formatting, and import sorting replacing ESLint + Prettier"
+tags = ["tooling", "rust-tooling", "lint", "format"]
+
+[context]
+paths = { biome_config = "biome.json" }
+commands = { lint = "biome lint .", format = "biome format --write .", check = "biome check --write ." }
+packages = { "@biomejs/biome" = "Rust-written all-in-one JS/TS/JSON/CSS linter and formatter" }
+notes = ["Use Biome (check/lint/format) instead of ESLint or Prettier"]

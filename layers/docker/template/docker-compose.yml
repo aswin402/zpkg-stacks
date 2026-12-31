@@ -1,0 +1,11 @@
+services:
+  {{ project_name | kebab }}:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "{{ port }}:{{ port }}"
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped

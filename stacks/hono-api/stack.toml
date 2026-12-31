@@ -1,0 +1,119 @@
+name = "hono-api"
+version = "0.1.0"
+kind = "project"
+description = "Hono 5 + Zod 4 + Pino + Biome/Oxc multi-runtime TypeScript API with safe CORS and structured errors"
+categories = ["backend", "api", "hono", "typescript", "rust-tooling"]
+
+[[vars]]
+name = "project_name"
+type = "string"
+prompt = "API service name"
+default = "my-hono-api"
+required = true
+validate = "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+
+[[vars]]
+name = "port"
+type = "string"
+prompt = "Default HTTP port"
+default = "3000"
+
+[[vars]]
+name = "linter"
+type = "choice"
+prompt = "Rust linter/formatter toolchain"
+options = ["biome", "oxc"]
+default = "biome"
+
+[[vars]]
+name = "include_db"
+type = "bool"
+prompt = "Include Drizzle ORM + PostgreSQL layer?"
+default = false
+
+[[vars]]
+name = "include_auth"
+type = "bool"
+prompt = "Include Better Auth layer?"
+default = false
+
+[[layers]]
+source = "../../layers/git-hygiene"
+alias = "git-hygiene"
+
+[[layers]]
+source = "../../layers/biome"
+alias = "biome"
+when = "linter == 'biome'"
+
+[[layers]]
+source = "../../layers/oxc-tooling"
+alias = "oxc-tooling"
+when = "linter == 'oxc'"
+
+[[layers]]
+source = "../../layers/drizzle-postgres"
+alias = "drizzle-postgres"
+when = "include_db"
+
+[[layers]]
+source = "../../layers/better-auth"
+alias = "better-auth"
+when = "include_auth"
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = "package.json"
+merge = "json_merge"
+
+[[files]]
+glob = ".gitignore"
+merge = "append"
+
+[[files]]
+glob = ".env.example"
+merge = "append"
+
+[[install]]
+name = "Install dependencies"
+when_file = "package.json"
+candidates = [
+    { bin = "bun", cmd = "bun install" },
+    { bin = "pnpm", cmd = "pnpm install" },
+    { bin = "npm", cmd = "npm install" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "architecture.md"
+title = "Hono API Architecture"
+summary = "Web-Standards HTTP router, middleware pipeline, Zod boundary validation, and graceful error handling"
+tags = ["architecture", "backend", "hono"]
+
+[[docs.topics]]
+path = "conventions.md"
+title = "API Conventions"
+summary = "Safe CORS configuration, typed HttpError responses, Pino structured logs, and zero hardcoded secrets"
+tags = ["conventions", "security", "api"]
+
+[[docs.topics]]
+path = "packages.md"
+title = "Approved Packages"
+summary = "Hono 5, Zod 4, Pino, and Rust linter/formatter tooling"
+tags = ["packages", "hono", "rust-tooling"]
+
+[context]
+summary = "{{ project_name }} — Hono 5 + Zod 4 + Pino TypeScript API"
+paths = { entry = "src/server.ts", app = "src/app.ts", env = "src/lib/env.ts", logger = "src/lib/logger.ts", errors = "src/middleware/error.ts" }
+commands = { dev = "bun --watch src/server.ts", start = "bun run src/server.ts", typecheck = "tsc --noEmit" }
+packages = { hono = "Ultrafast Web-Standards TypeScript HTTP framework", zod = "Request/env schema validation", pino = "Structured JSON logger" }
+notes = [
+    "Keep src/app.ts runtime-agnostic (exporting app) so tests invoke app.request() directly without opening sockets",
+    "Never combine cors({ origin: '*', credentials: true }) — configure explicit CORS_ORIGINS in env",
+]

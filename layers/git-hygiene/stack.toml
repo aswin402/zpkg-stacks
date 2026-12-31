@@ -1,0 +1,50 @@
+name = "git-hygiene"
+version = "0.1.0"
+kind = "layer"
+description = "Composable .gitignore, .editorconfig, and SPDX LICENSE"
+categories = ["layer", "git", "hygiene"]
+
+[[vars]]
+name = "author"
+type = "string"
+prompt = "License copyright holder"
+default = "Project Maintainers"
+
+[[vars]]
+name = "license"
+type = "choice"
+prompt = "Project license"
+options = ["MIT", "Apache-2.0"]
+default = "MIT"
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = ".gitignore"
+merge = "append"
+
+[[files]]
+glob = ".editorconfig"
+merge = "skip_if_exists"
+
+[[files]]
+glob = "LICENSE"
+merge = "skip_if_exists"
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "conventions/git.md"
+title = "Git & Secrets Hygiene"
+summary = "Ignored files, editor settings, and environment secret rules"
+tags = ["git", "hygiene", "security"]
+
+[context]
+notes = [
+    "Never commit .env files or real secrets — commit .env.example with placeholders only",
+    "Follow .editorconfig formatting rules (UTF-8, LF line endings, final newline)",
+]

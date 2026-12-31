@@ -1,0 +1,80 @@
+name = "pern-monorepo"
+version = "0.1.0"
+kind = "project"
+description = "Full-stack TypeScript monorepo: Hono API + React 19 + Vite 8 (Rolldown) + Tailwind CSS v4 + Drizzle PostgreSQL + Biome"
+categories = ["fullstack", "monorepo", "postgres", "typescript", "rust-tooling"]
+
+[[vars]]
+name = "project_name"
+type = "string"
+prompt = "Monorepo workspace name"
+default = "my-monorepo"
+required = true
+validate = "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+
+[[vars]]
+name = "api_port"
+type = "string"
+prompt = "Backend API port"
+default = "4000"
+
+[[layers]]
+source = "../../layers/git-hygiene"
+alias = "git-hygiene"
+
+[[layers]]
+source = "../../layers/biome"
+alias = "biome"
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = "package.json"
+merge = "json_merge"
+
+[[files]]
+glob = ".gitignore"
+merge = "append"
+
+[[install]]
+name = "Install monorepo workspaces"
+when_file = "package.json"
+candidates = [
+    { bin = "bun", cmd = "bun install" },
+    { bin = "pnpm", cmd = "pnpm install" },
+    { bin = "npm", cmd = "npm install" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "architecture.md"
+title = "Monorepo Architecture"
+summary = "Shared Zod contracts between apps/api (Hono + Drizzle) and apps/web (React 19 + Vite 8 Rolldown)"
+tags = ["architecture", "monorepo", "fullstack"]
+
+[[docs.topics]]
+path = "conventions.md"
+title = "Monorepo Conventions"
+summary = "Workspace boundaries, shared package imports, Biome formatting, and PostgreSQL env hygiene"
+tags = ["conventions", "monorepo", "typescript"]
+
+[[docs.topics]]
+path = "packages.md"
+title = "Approved Packages"
+summary = "Rust-powered Vite 8 + Tailwind v4 + Biome paired with Hono 5, Drizzle ORM, and Zod 4"
+tags = ["packages", "rust-tooling", "monorepo"]
+
+[context]
+summary = "{{ project_name }} — TypeScript full-stack monorepo (Hono + React 19 + Vite 8 + Drizzle PostgreSQL)"
+paths = { api = "apps/api/src/", web = "apps/web/src/", shared = "packages/shared/src/", compose = "docker-compose.yml" }
+commands = { dev_api = "bun --cwd apps/api dev", dev_web = "bun --cwd apps/web dev", check = "biome check --write ." }
+packages = { hono = "TypeScript HTTP API server", "drizzle-orm" = "Typed PostgreSQL ORM", vite = "Vite 8 Rolldown Rust bundler", "@tailwindcss/vite" = "Tailwind CSS v4 Oxide CSS engine", zod = "Shared API contracts in packages/shared" }
+notes = [
+    "Place shared Zod request/response schemas in packages/shared so API and frontend stay in sync",
+    "Never import server database code from apps/web",
+]

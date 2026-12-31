@@ -1,0 +1,44 @@
+name = "better-auth"
+version = "0.1.0"
+kind = "layer"
+description = "Better Auth typed server and client authentication layer"
+categories = ["layer", "auth", "typescript"]
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = "package.json"
+merge = "json_merge"
+
+[[files]]
+glob = ".env.example"
+merge = "append"
+
+[[install]]
+name = "Install Better Auth"
+when_file = "package.json"
+candidates = [
+    { bin = "bun", cmd = "bun install" },
+    { bin = "pnpm", cmd = "pnpm install" },
+    { bin = "npm", cmd = "npm install" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "packages/better-auth.md"
+title = "Better Auth"
+summary = "Framework-agnostic TypeScript authentication with typed sessions and secure secrets"
+tags = ["auth", "security", "better-auth"]
+
+[context]
+paths = { auth_server = "src/lib/auth.ts", auth_client = "src/lib/auth-client.ts" }
+packages = { "better-auth" = "TypeScript authentication framework with session, OAuth, and DB adapters" }
+notes = [
+    "Set BETTER_AUTH_SECRET (at least 32 random bytes) and BETTER_AUTH_URL in environment variables",
+    "Never hardcode fallback auth secrets in source code",
+]

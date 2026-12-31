@@ -1,0 +1,64 @@
+name = "flutter-riverpod"
+version = "0.1.0"
+kind = "project"
+description = "Flutter + Riverpod 3 + GoRouter + Dio + Material 3 custom theme extensions + structured logging"
+categories = ["mobile", "app", "flutter", "dart"]
+
+[[vars]]
+name = "project_name"
+type = "string"
+prompt = "Flutter package name"
+default = "my_flutter_app"
+required = true
+validate = "^[a-zA-Z][a-zA-Z0-9_-]*$"
+
+[[layers]]
+source = "../../layers/git-hygiene"
+alias = "git-hygiene"
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = ".gitignore"
+merge = "append"
+
+[[install]]
+name = "Fetch Flutter packages"
+when_file = "pubspec.yaml"
+candidates = [
+    { bin = "flutter", cmd = "flutter pub get" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "architecture.md"
+title = "Flutter Feature-First Architecture"
+summary = "Layered core/features/shared layout using Riverpod 3, GoRouter, Dio, and Material 3 ThemeExtensions"
+tags = ["architecture", "flutter", "mobile"]
+
+[[docs.topics]]
+path = "conventions.md"
+title = "Flutter & Dart Conventions"
+summary = "Riverpod Notifier patterns, dart-define API URLs, Material 3 tokens, and strict analyzer lints"
+tags = ["conventions", "flutter", "dart"]
+
+[[docs.topics]]
+path = "packages.md"
+title = "Approved Dart & Flutter Packages"
+summary = "flutter_riverpod 3, go_router 18, dio 5, logger, and google_fonts"
+tags = ["packages", "flutter", "dart"]
+
+[context]
+summary = "{{ project_name }} — Flutter app with Riverpod 3, GoRouter, Dio, and Material 3 theming"
+paths = { manifest = "pubspec.yaml", entry = "lib/main.dart", router = "lib/core/router/app_router.dart", theme = "lib/core/theme/app_themes.dart", network = "lib/core/networks/dio_client.dart", features = "lib/features/" }
+commands = { get = "flutter pub get", run = "flutter run", analyze = "flutter analyze", test = "flutter test" }
+packages = { flutter_riverpod = "Reactive dependency injection and state management", go_router = "Declarative URL-safe navigation", dio = "HTTP client with interceptors and timeouts", logger = "Structured development logging" }
+notes = [
+    "Pass API_BASE_URL via --dart-define=API_BASE_URL=... instead of hardcoding environment hosts",
+    "Place cross-feature widgets in lib/shared/widgets/ and feature-specific UI/state under lib/features/<feature>/",
+]

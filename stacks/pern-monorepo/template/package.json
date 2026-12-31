@@ -1,0 +1,11 @@
+{
+  "name": "{{ project_name | kebab }}",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:api": "bun --cwd apps/api dev",
+    "dev:web": "bun --cwd apps/web dev",
+    "build": "bun --cwd apps/web build",
+    "typecheck": "tsc -b apps/api apps/web packages/shared"
+  }
+}

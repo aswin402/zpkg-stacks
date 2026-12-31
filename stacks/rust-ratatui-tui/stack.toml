@@ -1,0 +1,64 @@
+name = "rust-ratatui-tui"
+version = "0.1.0"
+kind = "project"
+description = "Rust 2024 terminal application with Ratatui 0.30, Crossterm, and TEA state architecture"
+categories = ["tui", "cli", "rust", "ratatui"]
+
+[[vars]]
+name = "project_name"
+type = "string"
+prompt = "TUI crate name"
+default = "my-tui"
+required = true
+validate = "^[a-zA-Z][a-zA-Z0-9_-]*$"
+
+[[layers]]
+source = "../../layers/git-hygiene"
+alias = "git-hygiene"
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = ".gitignore"
+merge = "append"
+
+[[install]]
+name = "Fetch Cargo crates"
+when_file = "Cargo.toml"
+candidates = [
+    { bin = "cargo", cmd = "cargo fetch" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "architecture.md"
+title = "Ratatui TEA Architecture"
+summary = "Pure Model/Message/update state machine separated from Crossterm terminal lifecycle"
+tags = ["architecture", "rust", "tui", "ratatui"]
+
+[[docs.topics]]
+path = "conventions.md"
+title = "TUI Conventions"
+summary = "Always restore terminal via ratatui::init/restore, keep update pure, and test views via TestBackend"
+tags = ["conventions", "rust", "tui"]
+
+[[docs.topics]]
+path = "packages.md"
+title = "Approved Crates"
+summary = "ratatui 0.30, crossterm, and color-eyre"
+tags = ["packages", "rust", "ratatui"]
+
+[context]
+summary = "{{ project_name }} — Rust 2024 TUI powered by Ratatui 0.30 and Crossterm"
+paths = { entry = "src/main.rs", app = "src/app.rs", ui = "src/ui.rs" }
+commands = { run = "cargo run", test = "cargo test", lint = "cargo clippy --all-targets -- -D warnings", build = "cargo build --release" }
+packages = { ratatui = "Immediate-mode Rust TUI layout and widget framework", crossterm = "Cross-platform raw terminal events", "color-eyre" = "Panic hook and rich error reporting" }
+notes = [
+    "Always pair ratatui::init() with ratatui::restore() so raw mode and alternate screen never leak on exit",
+    "Keep state transitions pure in src/app.rs and render tests headless using ratatui::backend::TestBackend",
+]

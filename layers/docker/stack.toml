@@ -1,0 +1,58 @@
+name = "docker"
+version = "0.1.0"
+kind = "layer"
+description = "Multi-stage production Dockerfile, .dockerignore, and docker-compose.yml"
+categories = ["layer", "ops", "docker", "containers"]
+
+[[vars]]
+name = "project_name"
+type = "string"
+prompt = "Service / container name"
+default = "app"
+
+[[vars]]
+name = "runtime"
+type = "choice"
+prompt = "Container runtime profile"
+options = ["bun", "node", "python", "rust"]
+default = "bun"
+
+[[vars]]
+name = "port"
+type = "string"
+prompt = "Exposed application port"
+default = "3000"
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = ".dockerignore"
+merge = "skip_if_exists"
+
+[[files]]
+glob = "Dockerfile"
+merge = "replace"
+
+[[files]]
+glob = "docker-compose.yml"
+merge = "skip_if_exists"
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "ops/docker.md"
+title = "Docker Multi-Stage Deployment"
+summary = "Minimal non-root multi-stage container builds and Compose health checks"
+tags = ["docker", "ops", "deployment"]
+
+[context]
+paths = { dockerfile = "Dockerfile", compose = "docker-compose.yml" }
+commands = { docker_build = "docker build -t {{ project_name | kebab }} .", docker_up = "docker compose up --build" }
+notes = [
+    "Always run containers as a non-root user and copy only lockfiles before dependency install for layer caching",
+    "Never bake .env secrets into container images; inject via runtime env or orchestrator secrets",
+]

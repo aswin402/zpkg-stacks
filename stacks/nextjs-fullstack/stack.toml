@@ -1,0 +1,114 @@
+name = "nextjs-fullstack"
+version = "0.1.0"
+kind = "project"
+description = "Next.js 16 (Turbopack) + React 19 + Tailwind CSS v4 + Biome/Oxc + Drizzle ORM + Zod + Pino"
+categories = ["fullstack", "nextjs", "react", "typescript", "rust-tooling"]
+
+[[vars]]
+name = "project_name"
+type = "string"
+prompt = "Project name"
+default = "my-next-app"
+required = true
+validate = "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+
+[[vars]]
+name = "linter"
+type = "choice"
+prompt = "Rust linter/formatter toolchain"
+options = ["biome", "oxc"]
+default = "biome"
+
+[[vars]]
+name = "include_db"
+type = "bool"
+prompt = "Include Drizzle ORM + PostgreSQL layer?"
+default = true
+
+[[vars]]
+name = "include_redis"
+type = "bool"
+prompt = "Include Redis + atomic rate-limiter layer?"
+default = false
+
+[[layers]]
+source = "../../layers/git-hygiene"
+alias = "git-hygiene"
+
+[[layers]]
+source = "../../layers/biome"
+alias = "biome"
+when = "linter == 'biome'"
+
+[[layers]]
+source = "../../layers/oxc-tooling"
+alias = "oxc-tooling"
+when = "linter == 'oxc'"
+
+[[layers]]
+source = "../../layers/drizzle-postgres"
+alias = "drizzle-postgres"
+when = "include_db"
+
+[[layers]]
+source = "../../layers/redis-cache"
+alias = "redis-cache"
+when = "include_redis"
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = "package.json"
+merge = "json_merge"
+
+[[files]]
+glob = ".gitignore"
+merge = "append"
+
+[[files]]
+glob = ".env.example"
+merge = "append"
+
+[[install]]
+name = "Install dependencies"
+when_file = "package.json"
+candidates = [
+    { bin = "bun", cmd = "bun install" },
+    { bin = "pnpm", cmd = "pnpm install" },
+    { bin = "npm", cmd = "npm install" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "architecture.md"
+title = "Next.js 16 App Router Architecture"
+summary = "Server Components by default, Route Handlers, Turbopack Rust builds, and typed env config"
+tags = ["architecture", "nextjs", "fullstack"]
+
+[[docs.topics]]
+path = "conventions.md"
+title = "Next.js & Backend Conventions"
+summary = "RSC boundaries, async params/headers, Zod request validation, structured Pino logging, and safe secrets"
+tags = ["conventions", "nextjs", "security"]
+
+[[docs.topics]]
+path = "packages.md"
+title = "Approved Packages"
+summary = "Rust-powered Next.js 16 Turbopack + Tailwind v4 + Biome/Oxc + curated runtime libraries"
+tags = ["packages", "rust-tooling", "nextjs"]
+
+[context]
+summary = "{{ project_name }} — Next.js 16 (Turbopack) + React 19 + Tailwind CSS v4 full-stack app"
+paths = { app = "src/app/", api = "src/app/api/", logger = "src/lib/logger.ts", env = "src/lib/env.ts", styles = "src/app/globals.css" }
+commands = { dev = "next dev --turbopack", build = "next build", start = "next start", typecheck = "tsc --noEmit" }
+packages = { next = "Next.js 16 with Rust Turbopack bundler", "@tailwindcss/postcss" = "Tailwind CSS v4 Oxide (Rust CSS engine)", pino = "Structured JSON server logging", zod = "Runtime request and env validation" }
+notes = [
+    "Default to React Server Components; add 'use client' only at interactive leaf components",
+    "Validate all Route Handler bodies and env vars with Zod in src/lib/env.ts",
+    "In Next.js 16, await params, searchParams, headers(), and cookies() in Server Components and Route Handlers",
+]

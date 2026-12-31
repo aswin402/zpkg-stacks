@@ -1,0 +1,64 @@
+name = "rust-cli"
+version = "0.1.0"
+kind = "project"
+description = "Rust 2024 CLI with Clap 4 (derive), Anyhow, Tracing, and structured subcommands"
+categories = ["cli", "rust", "systems"]
+
+[[vars]]
+name = "project_name"
+type = "string"
+prompt = "CLI crate name"
+default = "my-cli"
+required = true
+validate = "^[a-zA-Z][a-zA-Z0-9_-]*$"
+
+[[layers]]
+source = "../../layers/git-hygiene"
+alias = "git-hygiene"
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = ".gitignore"
+merge = "append"
+
+[[install]]
+name = "Fetch Cargo crates"
+when_file = "Cargo.toml"
+candidates = [
+    { bin = "cargo", cmd = "cargo fetch" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "architecture.md"
+title = "Rust CLI Architecture"
+summary = "Thin main.rs delegating to library-style cli/commands modules for fast unit and integration testing"
+tags = ["architecture", "rust", "cli"]
+
+[[docs.topics]]
+path = "conventions.md"
+title = "Rust CLI Conventions"
+summary = "Rust 2024 edition, Clap derive, Anyhow context, Tracing stderr logs, and strict Clippy lints"
+tags = ["conventions", "rust", "clippy"]
+
+[[docs.topics]]
+path = "packages.md"
+title = "Approved Rust Crates"
+summary = "clap 4, anyhow, tracing, and tracing-subscriber"
+tags = ["packages", "rust"]
+
+[context]
+summary = "{{ project_name }} — Rust 2024 CLI powered by Clap 4, Anyhow, and Tracing"
+paths = { entry = "src/main.rs", lib = "src/lib.rs", cli = "src/cli.rs" }
+commands = { check = "cargo check", test = "cargo test", lint = "cargo clippy --all-targets -- -D warnings", format = "cargo fmt", build = "cargo build --release" }
+packages = { clap = "Derive-based CLI parser with help and completions", anyhow = "Ergonomic application error propagation with context", tracing = "Structured diagnostic logging to stderr" }
+notes = [
+    "Keep stdout clean for command output and send tracing diagnostics to stderr",
+    "Place core logic in src/lib.rs so unit tests and integration tests run without spawning subprocesses",
+]

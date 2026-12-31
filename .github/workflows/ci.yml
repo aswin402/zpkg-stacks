@@ -1,0 +1,43 @@
+name: Validate Catalog
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check TOML manifests and hygiene
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys, tomllib
+
+          root = pathlib.Path(".")
+          cat = tomllib.loads((root / "catalog.toml").read_text())
+          assert cat.get("name"), "catalog.toml missing name"
+          stacks = cat.get("stacks", [])
+          assert len(stacks) > 0, "catalog.toml has no stacks"
+
+          seen = set()
+          for entry in stacks:
+              name = entry["name"]
+              assert name not in seen, f"duplicate stack name: {name}"
+              seen.add(name)
+              src = (root / entry["source"]).resolve()
+              manifest_path = src / "stack.toml"
+              assert manifest_path.is_file(), f"missing {manifest_path}"
+              m = tomllib.loads(manifest_path.read_text())
+              assert m.get("name") and m.get("version"), f"invalid {manifest_path}"
+              docs_dir = m.get("docs", {}).get("dir", "zdocs")
+              for topic in m.get("docs", {}).get("topics", []):
+                  tp = src / "template" / docs_dir / topic["path"]
+                  assert tp.is_file(), f"missing declared doc topic: {tp}"
+
+          env_files = [p for p in root.rglob(".env") if p.is_file()]
+          assert not env_files, f"committed .env files forbidden: {env_files}"
+          print(f"Validated {len(stacks)} catalog entries cleanly.")
+          PY

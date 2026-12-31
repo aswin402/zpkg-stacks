@@ -1,0 +1,21 @@
+namespace {{ project_name | snake }}.cli
+
+test "cli prints version, greets target, and rejects unknown subcommand" {
+    provide { std.sys.Stdio.Capture } {
+        assert run(["--version"]) == 0u8
+        let vout = std.sys.Stdio.Capture.stdout_text()?
+        assert vout.trim() == VERSION
+    }
+
+    provide { std.sys.Stdio.Capture } {
+        assert run(["greet", "blood"]) == 0u8
+        let gout = std.sys.Stdio.Capture.stdout_text()?
+        assert gout.trim() == "Hello, blood!"
+    }
+
+    provide { std.sys.Stdio.Capture } {
+        assert run(["nope"]) == 1u8
+        let eout = std.sys.Stdio.Capture.stderr_text()?
+        assert eout.contains("unknown command")
+    }
+}

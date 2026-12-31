@@ -1,0 +1,99 @@
+name = "react-vite"
+version = "0.1.0"
+kind = "project"
+description = "React 19 + Vite 8 (Rolldown) + Tailwind CSS v4 (Oxide) + Biome/Oxc + TanStack Query + React Router + Zustand + Zod"
+categories = ["frontend", "react", "typescript", "vite", "rust-tooling"]
+
+[[vars]]
+name = "project_name"
+type = "string"
+prompt = "Project name"
+default = "my-react-app"
+required = true
+validate = "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+
+[[vars]]
+name = "linter"
+type = "choice"
+prompt = "Rust linter/formatter toolchain"
+options = ["biome", "oxc"]
+default = "biome"
+
+[[vars]]
+name = "include_motion"
+type = "bool"
+prompt = "Include GSAP + Motion + Lenis kinetic animation layer?"
+default = false
+
+[[layers]]
+source = "../../layers/git-hygiene"
+alias = "git-hygiene"
+
+[[layers]]
+source = "../../layers/biome"
+alias = "biome"
+when = "linter == 'biome'"
+
+[[layers]]
+source = "../../layers/oxc-tooling"
+alias = "oxc-tooling"
+when = "linter == 'oxc'"
+
+[[layers]]
+source = "../../layers/gsap-motion"
+alias = "gsap-motion"
+when = "include_motion"
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = "package.json"
+merge = "json_merge"
+
+[[files]]
+glob = ".gitignore"
+merge = "append"
+
+[[install]]
+name = "Install dependencies"
+when_file = "package.json"
+candidates = [
+    { bin = "bun", cmd = "bun install" },
+    { bin = "pnpm", cmd = "pnpm install" },
+    { bin = "npm", cmd = "npm install" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "architecture.md"
+title = "React + Vite Architecture"
+summary = "Feature-oriented SPA layout with Vite 8 (Rolldown), Tailwind v4, React Router, TanStack Query, and Zustand"
+tags = ["architecture", "frontend", "react"]
+
+[[docs.topics]]
+path = "conventions.md"
+title = "Frontend Conventions"
+summary = "Strict TypeScript, typed fetch + Zod validation, CSS-first Tailwind v4 tokens, and Rust linter hygiene"
+tags = ["conventions", "typescript", "tailwind"]
+
+[[docs.topics]]
+path = "packages.md"
+title = "Approved Packages"
+summary = "Rust-powered build/lint toolchain and curated React 19 libraries"
+tags = ["packages", "rust-tooling", "vite"]
+
+[context]
+summary = "{{ project_name }} — React 19 + Vite 8 (Rolldown) + Tailwind CSS v4 SPA"
+paths = { entry = "src/main.tsx", router = "src/App.tsx", api = "src/lib/api.ts", stores = "src/store/", providers = "src/providers/", styles = "src/index.css" }
+commands = { dev = "vite", build = "tsc -b && vite build", preview = "vite preview", typecheck = "tsc --noEmit" }
+packages = { vite = "Vite 8 with Rolldown (Rust bundler)", "@tailwindcss/vite" = "Tailwind CSS v4 Oxide (Rust CSS engine)", "@tanstack/react-query" = "Server-state caching and mutations", "react-router" = "Client routing", zustand = "Lightweight persisted UI state", zod = "Runtime schema validation" }
+notes = [
+    "Keep server data in TanStack Query and UI-only state in Zustand",
+    "Configure Tailwind CSS v4 theme tokens via @theme in src/index.css (no tailwind.config.js)",
+    "Read API base URLs from import.meta.env.VITE_API_URL — never hardcode production hosts",
+]

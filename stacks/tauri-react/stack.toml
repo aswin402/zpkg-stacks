@@ -1,0 +1,81 @@
+name = "tauri-react"
+version = "0.1.0"
+kind = "project"
+description = "Tauri 2 (Rust desktop core) + React 19 + Vite 8 (Rolldown) + Tailwind CSS v4 + Biome + typed IPC"
+categories = ["desktop", "rust", "tauri", "react", "typescript"]
+
+[[vars]]
+name = "project_name"
+type = "string"
+prompt = "Desktop app name"
+default = "my-desktop-app"
+required = true
+validate = "^[a-zA-Z][a-zA-Z0-9_-]*$"
+
+[[vars]]
+name = "bundle_identifier"
+type = "string"
+prompt = "Reverse-DNS app bundle identifier"
+default = "dev.example.desktop"
+required = true
+
+[[layers]]
+source = "../../layers/git-hygiene"
+alias = "git-hygiene"
+
+[[layers]]
+source = "../../layers/biome"
+alias = "biome"
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = "package.json"
+merge = "json_merge"
+
+[[files]]
+glob = ".gitignore"
+merge = "append"
+
+[[install]]
+name = "Install frontend dependencies"
+when_file = "package.json"
+candidates = [
+    { bin = "bun", cmd = "bun install" },
+    { bin = "pnpm", cmd = "pnpm install" },
+    { bin = "npm", cmd = "npm install" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "architecture.md"
+title = "Tauri 2 Desktop Architecture"
+summary = "Rust native backend (src-tauri/) bridged via typed IPC commands to a React 19 + Vite 8 frontend"
+tags = ["architecture", "tauri", "rust", "desktop"]
+
+[[docs.topics]]
+path = "conventions.md"
+title = "Tauri & IPC Conventions"
+summary = "Least-privilege capabilities, typed Rust Result commands, and single-source Biome formatting"
+tags = ["conventions", "tauri", "security"]
+
+[[docs.topics]]
+path = "packages.md"
+title = "Approved Crates & Packages"
+summary = "Tauri 2, Vite 8 (Rolldown), Tailwind CSS v4, and Biome"
+tags = ["packages", "tauri", "rust-tooling"]
+
+[context]
+summary = "{{ project_name }} — Tauri 2 Rust desktop app with React 19 + Vite 8 (Rolldown) + Tailwind v4"
+paths = { rust_core = "src-tauri/src/lib.rs", tauri_config = "src-tauri/tauri.conf.json", frontend = "src/", ipc = "src/lib/ipc.ts" }
+commands = { dev = "tauri dev", build = "tauri build", rust_test = "cargo test --manifest-path src-tauri/Cargo.toml", check = "biome check --write ." }
+packages = { tauri = "Rust native desktop runtime and secure IPC bridge", "@tauri-apps/api" = "Typed frontend IPC client", vite = "Vite 8 Rolldown Rust bundler", "@tailwindcss/vite" = "Tailwind CSS v4 Oxide CSS engine" }
+notes = [
+    "Keep all filesystem, OS, and secret logic in Rust commands inside src-tauri/src/lib.rs — expose minimal typed IPC surfaces to the webview",
+    "Return Result<T, String> (or typed Serialize error) from #[tauri::command] handlers; never unwrap user input",
+]

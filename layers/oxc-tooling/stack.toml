@@ -1,0 +1,42 @@
+name = "oxc-tooling"
+version = "0.1.0"
+kind = "layer"
+description = "Oxlint + Oxfmt (Rust Oxc linter and formatter) overlay for JS/TS projects"
+categories = ["layer", "tooling", "rust-tooling", "typescript"]
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = "package.json"
+merge = "json_merge"
+
+[[files]]
+glob = ".oxlintrc.json"
+merge = "replace"
+
+[[install]]
+name = "Install Oxlint and Oxfmt"
+when_file = "package.json"
+candidates = [
+    { bin = "bun", cmd = "bun install" },
+    { bin = "pnpm", cmd = "pnpm install" },
+    { bin = "npm", cmd = "npm install" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "tooling/oxc.md"
+title = "Oxlint & Oxfmt (Rust Oxc)"
+summary = "Ultra-fast Rust linter (oxlint) and formatter (oxfmt) from the Oxidation Compiler"
+tags = ["tooling", "rust-tooling", "oxc", "lint", "format"]
+
+[context]
+paths = { oxlint_config = ".oxlintrc.json" }
+commands = { lint = "oxlint --deny-warnings .", format = "oxfmt --write ." }
+packages = { oxlint = "Rust-written JS/TS linter from Oxc", oxfmt = "Rust-written Prettier-compatible formatter from Oxc" }
+notes = ["Run oxlint and oxfmt before committing JS/TS changes"]

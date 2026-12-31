@@ -1,0 +1,73 @@
+name = "fastapi"
+version = "0.1.0"
+kind = "project"
+description = "FastAPI + uv + Granian (Rust ASGI) + Ruff + ty + Pydantic v2 + orjson + Async SQLAlchemy 2 + Alembic + structlog"
+categories = ["backend", "python", "fastapi", "api", "rust-tooling"]
+
+[[vars]]
+name = "project_name"
+type = "string"
+prompt = "Service name"
+default = "my-fastapi-service"
+required = true
+validate = "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+
+[[vars]]
+name = "port"
+type = "string"
+prompt = "Default HTTP port"
+default = "8000"
+
+[[layers]]
+source = "../../layers/git-hygiene"
+alias = "git-hygiene"
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = ".gitignore"
+merge = "append"
+
+[[install]]
+name = "Sync Python dependencies"
+when_file = "pyproject.toml"
+candidates = [
+    { bin = "uv", cmd = "uv sync" },
+    { bin = "pip", cmd = "pip install -e .[dev]" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "architecture.md"
+title = "FastAPI Service Architecture"
+summary = "Async layered FastAPI app served by Granian (Rust ASGI) with SQLAlchemy 2, Alembic, and pure ASGI middleware"
+tags = ["architecture", "python", "fastapi"]
+
+[[docs.topics]]
+path = "conventions.md"
+title = "Python & FastAPI Conventions"
+summary = "Ruff + ty + uv Rust tooling, safe CORS, ORJSONResponse, structlog dev/prod output, and async DB sessions"
+tags = ["conventions", "python", "rust-tooling", "security"]
+
+[[docs.topics]]
+path = "packages.md"
+title = "Approved Python & Rust-Core Packages"
+summary = "uv, Granian, Ruff, ty, Pydantic v2, orjson, SQLAlchemy 2, Alembic, and structlog"
+tags = ["packages", "python", "rust-tooling"]
+
+[context]
+summary = "{{ project_name }} — FastAPI backend powered by Rust Python tooling (uv, Granian, Ruff, ty, Pydantic v2, orjson)"
+paths = { entry = "app/main.py", config = "app/core/config.py", logger = "app/core/logger.py", db = "app/db/session.py", routes = "app/routes/router.py", migrations = "alembic/" }
+commands = { dev = "uv run granian --interface asgi --reload --port {{ port }} app.main:app", start = "uv run granian --interface asgi --host 0.0.0.0 --port {{ port }} app.main:app", lint = "uv run ruff check .", format = "uv run ruff format .", typecheck = "uv run ty check", test = "uv run pytest", migrate = "uv run alembic upgrade head" }
+packages = { uv = "Rust Python package and venv manager", granian = "Rust HTTP/ASGI server", ruff = "Rust Python linter and formatter", ty = "Rust Python type checker", fastapi = "Typed async Python web framework", "pydantic" = "Rust-core data validation (pydantic-core)", orjson = "Rust high-speed JSON serialization", sqlalchemy = "Async SQLAlchemy 2 ORM", alembic = "Database migrations", structlog = "Structured JSON/console logging" }
+notes = [
+    "Use uv, ruff, ty, and granian instead of pip, flake8/black, mypy, or uvicorn",
+    "Never combine allow_origins=['*'] with allow_credentials=True — configure CORS_ORIGINS explicitly",
+    "Use pure ASGI middleware (not BaseHTTPMiddleware) so streaming responses and contextvars remain intact",
+    "Keep real DATABASE_URL credentials in untracked .env only; never hardcode passwords in app/core/config.py",
+]

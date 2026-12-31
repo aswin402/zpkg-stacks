@@ -1,0 +1,9 @@
+{
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "plugins": ["typescript", "unicorn", "oxc"],
+  "ignorePatterns": ["dist/**", "build/**", ".next/**", "node_modules/**"]
+}

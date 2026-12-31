@@ -1,0 +1,57 @@
+name = "blood-cli"
+version = "0.1.0"
+kind = "project"
+description = "Native Blood (v0.0.24) CLI starter with Host capabilities, offline tests, and zdocs/"
+categories = ["cli", "blood", "systems"]
+
+[[vars]]
+name = "project_name"
+type = "string"
+prompt = "Blood package name"
+default = "my_blood_cli"
+required = true
+validate = "^[a-zA-Z][a-zA-Z0-9_-]*$"
+
+[[layers]]
+source = "../../layers/git-hygiene"
+alias = "git-hygiene"
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = ".gitignore"
+merge = "append"
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "architecture.md"
+title = "Blood CLI Architecture"
+summary = "Effect-scoped Host capabilities, pure command logic, and offline Stdio.Capture + MemFs tests"
+tags = ["architecture", "blood", "cli"]
+
+[[docs.topics]]
+path = "conventions.md"
+title = "Blood v0.0.24 Conventions"
+summary = "Explicit pub/priv visibility, typed fails rows, zero-RC ownership, and blood check/lint gates"
+tags = ["conventions", "blood"]
+
+[[docs.topics]]
+path = "packages.md"
+title = "Blood Stdlib & Packages"
+summary = "Using std.sys.Host, std.bytes.Bytes, std.json, and official pkg/* packages instead of reimplementing"
+tags = ["packages", "blood"]
+
+[context]
+summary = "{{ project_name }} — Native Blood v0.0.24 CLI application"
+paths = { manifest = "package.blood", entry = "src/main.blood", cli = "src/cli.blood", tests = "src/cli_tests.blood" }
+commands = { test = "blood test", check = "blood check", lint = "blood lint", build = "blood build {{ project_name | snake }}.main -o ./{{ project_name | kebab }}" }
+packages = { "std.sys.Host" = "Capability-scoped filesystem, stdio, env, and process access" }
+notes = [
+    "Keep business logic parameterized over std.sys.Fs/Stdio so tests run offline with MemFs and Stdio.Capture",
+    "Pass blood test && blood check && blood lint before committing",
+]

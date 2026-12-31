@@ -1,0 +1,44 @@
+name = "redis-cache"
+version = "0.1.0"
+kind = "layer"
+description = "Redis (ioredis) singleton client and atomic Lua rate limiter with bounded in-memory fallback"
+categories = ["layer", "cache", "redis", "backend", "typescript"]
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = "package.json"
+merge = "json_merge"
+
+[[files]]
+glob = ".env.example"
+merge = "append"
+
+[[install]]
+name = "Install ioredis"
+when_file = "package.json"
+candidates = [
+    { bin = "bun", cmd = "bun install" },
+    { bin = "pnpm", cmd = "pnpm install" },
+    { bin = "npm", cmd = "npm install" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "packages/redis.md"
+title = "Redis Cache & Rate Limiter"
+summary = "Singleton ioredis connection and atomic Lua fixed-window rate limiting with bounded fallback"
+tags = ["cache", "redis", "rate-limit", "backend"]
+
+[context]
+paths = { redis = "src/lib/redis.ts", rate_limiter = "src/lib/rate-limiter.ts" }
+packages = { ioredis = "High-performance Redis client for Node.js and Bun" }
+notes = [
+    "Rate limiting executes atomically via Lua script so keys never lose TTL on crashes",
+    "In-memory fallback evicts expired buckets and caps entries to prevent memory leaks",
+]

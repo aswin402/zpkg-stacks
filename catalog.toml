@@ -1,0 +1,146 @@
+name = "zpkg-stacks"
+description = "Curated, zero-hardcoded, Rust-powered project stacks and composable layers with Blood-style zdocs/ AI knowledge packs"
+
+# ── Project Stacks (kind = "project") ─────────────────────────────────────
+
+[[stacks]]
+name = "react-vite"
+kind = "project"
+description = "React 19 + Vite 8 (Rolldown) + Tailwind CSS v4 (Oxide) + Biome + TanStack Query + React Router + Zustand + Zod"
+categories = ["frontend", "react", "typescript", "vite", "rust-tooling"]
+source = "./stacks/react-vite"
+
+[[stacks]]
+name = "nextjs-fullstack"
+kind = "project"
+description = "Next.js 16 (Turbopack) + React 19 + Tailwind CSS v4 + Biome + Drizzle ORM + Zod + Pino"
+categories = ["fullstack", "nextjs", "react", "typescript", "rust-tooling"]
+source = "./stacks/nextjs-fullstack"
+
+[[stacks]]
+name = "hono-api"
+kind = "project"
+description = "Hono 5 + Zod 4 + Pino + Biome multi-runtime TypeScript API with safe CORS and structured errors"
+categories = ["backend", "api", "hono", "typescript", "rust-tooling"]
+source = "./stacks/hono-api"
+
+[[stacks]]
+name = "pern-monorepo"
+kind = "project"
+description = "Full-stack TypeScript monorepo: Hono API + React 19 + Vite 8 (Rolldown) + Tailwind CSS v4 + Drizzle PostgreSQL + Biome"
+categories = ["fullstack", "monorepo", "postgres", "typescript", "rust-tooling"]
+source = "./stacks/pern-monorepo"
+
+[[stacks]]
+name = "fastapi"
+kind = "project"
+description = "FastAPI + uv + Granian (Rust ASGI) + Ruff + ty + Pydantic v2 + orjson + Async SQLAlchemy 2 + Alembic + structlog"
+categories = ["backend", "python", "fastapi", "api", "rust-tooling"]
+source = "./stacks/fastapi"
+
+[[stacks]]
+name = "rust-cli"
+kind = "project"
+description = "Rust 2024 CLI with Clap 4 (derive), Anyhow, Tracing, and structured subcommands"
+categories = ["cli", "rust", "systems"]
+source = "./stacks/rust-cli"
+
+[[stacks]]
+name = "rust-axum-api"
+kind = "project"
+description = "Rust 2024 HTTP API with Axum 0.8, Tokio, Tower-HTTP, Tracing, Serde, and graceful shutdown"
+categories = ["backend", "api", "rust", "axum"]
+source = "./stacks/rust-axum-api"
+
+[[stacks]]
+name = "rust-ratatui-tui"
+kind = "project"
+description = "Rust 2024 terminal application with Ratatui 0.30, Crossterm, and TEA state architecture"
+categories = ["tui", "cli", "rust", "ratatui"]
+source = "./stacks/rust-ratatui-tui"
+
+[[stacks]]
+name = "tauri-react"
+kind = "project"
+description = "Tauri 2 (Rust desktop core) + React 19 + Vite 8 (Rolldown) + Tailwind CSS v4 + Biome + typed IPC"
+categories = ["desktop", "rust", "tauri", "react", "typescript"]
+source = "./stacks/tauri-react"
+
+[[stacks]]
+name = "blood-cli"
+kind = "project"
+description = "Native Blood (v0.0.24) CLI starter with pkg/cli, Host capabilities, offline tests, and zdocs/"
+categories = ["cli", "blood", "systems"]
+source = "./stacks/blood-cli"
+
+[[stacks]]
+name = "flutter-riverpod"
+kind = "project"
+description = "Flutter + Riverpod 3 + GoRouter + Dio + Material 3 custom theme extensions + structured logging"
+categories = ["mobile", "app", "flutter", "dart"]
+source = "./stacks/flutter-riverpod"
+
+[[stacks]]
+name = "static-site"
+kind = "project"
+description = "Lightweight HTML5 + modern CSS + ES modules + Vite 8 (Rolldown) + Biome"
+categories = ["website", "frontend", "html", "rust-tooling"]
+source = "./stacks/static-site"
+
+# ── Composable Layers / Bricks (kind = "layer") ───────────────────────────
+
+[[stacks]]
+name = "git-hygiene"
+kind = "layer"
+description = "Composable .gitignore, .editorconfig, and SPDX LICENSE (MIT or Apache-2.0)"
+categories = ["layer", "git", "hygiene"]
+source = "./layers/git-hygiene"
+
+[[stacks]]
+name = "biome"
+kind = "layer"
+description = "Add Biome (Rust all-in-one linter and formatter) via json_merge + biome.json + zdocs"
+categories = ["layer", "tooling", "rust-tooling", "typescript"]
+source = "./layers/biome"
+
+[[stacks]]
+name = "oxc-tooling"
+kind = "layer"
+description = "Add Oxlint + Oxfmt (Rust Oxc linter and formatter) via json_merge + .oxlintrc.json + zdocs"
+categories = ["layer", "tooling", "rust-tooling", "typescript"]
+source = "./layers/oxc-tooling"
+
+[[stacks]]
+name = "gsap-motion"
+kind = "layer"
+description = "Add GSAP + Motion + Lenis smooth scroll kinetic animation layer for React apps"
+categories = ["layer", "frontend", "react", "motion", "gsap"]
+source = "./layers/gsap-motion"
+
+[[stacks]]
+name = "drizzle-postgres"
+kind = "layer"
+description = "Add Drizzle ORM + postgres.js typed PostgreSQL database layer with migrations and zdocs"
+categories = ["layer", "database", "postgres", "drizzle", "typescript"]
+source = "./layers/drizzle-postgres"
+
+[[stacks]]
+name = "better-auth"
+kind = "layer"
+description = "Add Better Auth typed server and client authentication layer with zdocs"
+categories = ["layer", "auth", "typescript"]
+source = "./layers/better-auth"
+
+[[stacks]]
+name = "redis-cache"
+kind = "layer"
+description = "Add Redis (ioredis) client and atomic Lua sliding-window rate limiter with bounded memory fallback"
+categories = ["layer", "cache", "redis", "backend", "typescript"]
+source = "./layers/redis-cache"
+
+[[stacks]]
+name = "docker"
+kind = "layer"
+description = "Add multi-stage production Dockerfile, .dockerignore, and docker-compose.yml for bun/node/python/rust"
+categories = ["layer", "ops", "docker", "containers"]
+source = "./layers/docker"

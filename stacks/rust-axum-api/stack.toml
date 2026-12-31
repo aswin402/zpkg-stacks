@@ -1,0 +1,70 @@
+name = "rust-axum-api"
+version = "0.1.0"
+kind = "project"
+description = "Rust 2024 HTTP API with Axum 0.8, Tokio, Tower-HTTP, Tracing, Serde, and graceful shutdown"
+categories = ["backend", "api", "rust", "axum"]
+
+[[vars]]
+name = "project_name"
+type = "string"
+prompt = "API crate name"
+default = "my-axum-api"
+required = true
+validate = "^[a-zA-Z][a-zA-Z0-9_-]*$"
+
+[[vars]]
+name = "port"
+type = "string"
+prompt = "Default HTTP port"
+default = "8080"
+
+[[layers]]
+source = "../../layers/git-hygiene"
+alias = "git-hygiene"
+
+[template]
+root = "template"
+exclude = [".DS_Store"]
+
+[[files]]
+glob = ".gitignore"
+merge = "append"
+
+[[install]]
+name = "Fetch Cargo crates"
+when_file = "Cargo.toml"
+candidates = [
+    { bin = "cargo", cmd = "cargo fetch" },
+]
+
+[docs]
+dir = "zdocs"
+auto_index = true
+
+[[docs.topics]]
+path = "architecture.md"
+title = "Axum API Architecture"
+summary = "Shared AppState, Tower-HTTP middleware stack, typed AppError responses, and graceful SIGINT/SIGTERM shutdown"
+tags = ["architecture", "rust", "axum", "backend"]
+
+[[docs.topics]]
+path = "conventions.md"
+title = "Rust Backend Conventions"
+summary = "Non-blocking async discipline, typed IntoResponse errors, tracing spans, and Clippy gates"
+tags = ["conventions", "rust", "async"]
+
+[[docs.topics]]
+path = "packages.md"
+title = "Approved Crates"
+summary = "axum 0.8, tokio, tower-http, serde, tracing, and thiserror"
+tags = ["packages", "rust", "axum"]
+
+[context]
+summary = "{{ project_name }} — Rust 2024 HTTP API with Axum 0.8, Tokio, and Tower-HTTP"
+paths = { entry = "src/main.rs", app = "src/lib.rs", errors = "src/error.rs" }
+commands = { run = "cargo run", test = "cargo test", lint = "cargo clippy --all-targets -- -D warnings", build = "cargo build --release" }
+packages = { axum = "Modular async Rust web framework", tokio = "Async runtime", "tower-http" = "Tracing, CORS, and timeout HTTP middleware", serde = "Typed JSON serialization", tracing = "Structured async logging" }
+notes = [
+    "Build the Router in src/lib.rs so integration tests call tower::ServiceExt::oneshot without binding a TCP port",
+    "Never run blocking I/O or CPU-heavy loops on Tokio worker threads — use tokio::task::spawn_blocking",
+]
